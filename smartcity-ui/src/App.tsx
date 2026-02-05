@@ -4,11 +4,14 @@ import MapLayer from "./components/MapLayer.tsx";
 import LayerControl from "./components/LayerControl.tsx";
 
 const App: React.FC = () => {
-  const [activeLayer, setActiveLayer] = useState<string>("stations");
+  const [activeLayers, setActiveLayers] = useState<string[]>([]);
   return (
     <div className="app">
-      <MapLayer activeLayer={activeLayer} />
-      <LayerControl activeLayer={activeLayer} setActiveLayer={setActiveLayer} />
+      <MapLayer activeLayers={activeLayers} />
+      <LayerControl
+        activeLayers={activeLayers}
+        setActiveLayers={setActiveLayers}
+      />
     </div>
   );
 };
